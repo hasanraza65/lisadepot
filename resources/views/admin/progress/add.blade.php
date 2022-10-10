@@ -21,7 +21,7 @@
 
         <div class="">
             Choose Client
-            <select name="user_id" class="form-control">
+            <select name="user_id" onchange="getClientAccount(this.value)" class="form-control">
                 <option>Choose One...</option>
                 @foreach($users as $userss)
                 <option value="{{$userss->id}}">{{$userss->email}}</option>
@@ -31,9 +31,8 @@
 
         <div class="mt-4">
             Choose Client's Account
-            <select name="user_id" class="form-control">
-                <option>Choose One...</option>
-                <option value="1">Account 1</option>
+            <select name="account_id" id="account_id" class="form-control">
+                
             </select>
         </div>
 
@@ -74,5 +73,30 @@
 
 </div>
 <!-- /.container-fluid -->
+<script>
+    function getClientAccount(id){
+        $('#account_id').html('');
+        var options = '<option>Select Account</option>';
+    $('#account_id').append(options);
+    $.ajax({
+    type : 'GET',
+    url  : '/clientaccounts',
+    data : {id:id},
+   
+    success: function(res){
+        res.forEach(data => {
+            var options = `<option value="${data.id}">${data.account_name}</option>`;
+             $('#account_id').append(options);
+            
+           
+        })
 
+    },
+    error: function(res){
+      console.log('Failed');
+      console.log(res);
+    }
+ });
+    }
+</script>
 @endsection 
